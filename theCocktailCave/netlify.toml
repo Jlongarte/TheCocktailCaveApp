@@ -2,10 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
-
 [[redirects]]
   from = "/api-cocktails/*"
-  to = "https://cocktailsapi-9qny.onrender.com/:splat"
+  to = "https://cocktailsapi-1.onrender.com/:splat"
   status = 200
   force = true
 
