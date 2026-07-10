@@ -27,7 +27,7 @@ server.use(
 server.use("/", cocktailsRouter);
 server.use("/ingredients", ingredientsRouter);
 server.use("/user", userRoutes);
-server.use("/forms", reservationRouter);
+server.use("/api/forms", reservationRouter);
 
 server.use((req, res) => {
   return res.status(404).json("Route not found");
