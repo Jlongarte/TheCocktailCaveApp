@@ -1,0 +1,121 @@
+.contact-page {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: sans-serif;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --- INFO SECTION --- */
+.contact-info-section {
+  background-color: #000000;
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.info-main-title {
+  font-family: serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  margin-bottom: 80px;
+  letter-spacing: -0.5px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px; /* Espaciado moderno y compacto */
+  text-align: left;
+}
+
+.info-card {
+  background-color: rgba(18, 18, 18, 0.45); /* Fondo gris traslúcido mate */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 35px 28px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.info-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.info-card h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.35;
+  margin: 0 0 25px 0;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.info-card p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 8px 0;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-email {
+  word-break: break-all;
+}
+
+.social-link {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-block;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.social-link:hover {
+  opacity: 0.6;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE / ADAPTABILIDAD
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-info-section {
+    padding: 80px 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .info-main-title {
+    font-size: 2.6rem;
+    margin-bottom: 50px;
+  }
+
+  .info-card {
+    padding: 30px 24px;
+  }
+}
