@@ -18,7 +18,7 @@ connectDB();
 
 const PORT = process.env.PORT || 3000;
 
-// Configuración limpia de CORS para Producción y Local
+// Configuración de CORS 
 server.use(
   cors({
     origin: true,
@@ -32,7 +32,7 @@ server.use("/ingredients", ingredientsRouter);
 server.use("/user", userRoutes);
 server.use("/api/forms", reservationRouter);
 
-// Manejador de rutas no encontradas (404) - ¡Debe ir después de las rutas reales!
+// Manejador de rutas no encontradas (404) 
 server.use((req, res) => {
   return res.status(404).json("Route not found");
 });
