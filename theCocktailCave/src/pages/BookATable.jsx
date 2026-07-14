@@ -6,6 +6,7 @@ import "./BookATable.css";
 const BookATable = () => {
   const navigate = useNavigate();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");  
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -15,16 +16,36 @@ const BookATable = () => {
     privacy: false,
   });
 
+  // Obtener la fecha de hoy el input de tipo date
+  const todayStr = new Date().toISOString().split("T")[0];
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    
+    // Limpiamos el mensaje de error cuando el usuario empiece a corregir los campos
+    if (name === "date" || name === "time") {
+      setErrorMessage("");
+    }
   };
 
- const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage(""); // Resetear error anterior
+
+    // Validación de fecha y hora en el pasado
+    const selectedDateTime = new Date(`${formData.date}T${formData.time}`);
+    const now = new Date();
+
+    if (selectedDateTime < now) {
+      setErrorMessage(
+        "The selected date and time have already passed. Please choose a time in the future."
+      );
+      return; 
+    }
 
     const API_BASE = import.meta.env.VITE_API_URL || "/api-cocktails";
 
@@ -105,6 +126,7 @@ const BookATable = () => {
                   <input
                     type="date"
                     name="date"
+                    min={todayStr} // Evita visualmente seleccionar días pasados
                     required
                     value={formData.date}
                     onChange={handleChange}
@@ -148,6 +170,13 @@ const BookATable = () => {
                   <strong>Privacy Policy</strong>
                 </label>
               </div>
+
+              {/* Mensaje de error visible si la fecha/hora es inválida */}
+              {errorMessage && (
+                <div className="reservation-error-message" style={{ color: "#ff4d4d", marginBottom: "15px", fontSize: "0.95rem", fontWeight: "bold" }}>
+                  {errorMessage}
+                </div>
+              )}
 
               <button type="submit" className="reservation-submit-btn">
                 Reserve a Table
