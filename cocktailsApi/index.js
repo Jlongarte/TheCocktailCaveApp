@@ -21,7 +21,7 @@ const PORT = process.env.PORT || 3000;
 // Configuración de CORS 
 server.use(
   cors({
-    origin: true,
+    origin: "https://thecocktailcave.netlify.app",
     credentials: true,
   })
 );
